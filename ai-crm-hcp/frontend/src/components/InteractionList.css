@@ -1,0 +1,155 @@
+.interaction-list {
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+.interaction-list h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.empty-hint {
+  font-size: 14px !important;
+  color: #9ca3af !important;
+}
+
+.interactions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.interaction-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s ease;
+}
+
+.interaction-card:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.interaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.interaction-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.interaction-type {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.interaction-type.visit {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.interaction-type.call {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.interaction-type.email {
+  background-color: #e0e7ff;
+  color: #3730a3;
+}
+
+.interaction-type.conference {
+  background-color: #e9d5ff;
+  color: #6b21a8;
+}
+
+.interaction-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.meta-item {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.interaction-notes {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.interaction-footer {
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sentiment {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sentiment.positive {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.sentiment.neutral {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.sentiment.negative {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 768px) {
+  .interactions-grid {
+    grid-template-columns: 1fr;
+  }
+}
