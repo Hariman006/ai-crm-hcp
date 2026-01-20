@@ -1,240 +1,222 @@
-# 🚀 Quick Start Guide
+# Quick Start Guide
 
-Follow these steps to get the AI-First CRM HCP Module running quickly.
+Getting this running is pretty straightforward. Here's what you need to do.
 
-## ⚡ Prerequisites Checklist
+## What You'll Need
 
-- [ ] Python 3.10+ installed
-- [ ] Node.js 16+ installed
-- [ ] PostgreSQL or MySQL installed
-- [ ] Groq API key (get from https://console.groq.com/keys)
+- Python 3.9 or newer
+- Node.js 16 or newer
+- A Groq API key (free from https://console.groq.com/keys)
 
-## 📋 Step-by-Step Setup
+That's it! No PostgreSQL or MySQL needed - we're using SQLite which just works out of the box.
 
-### Step 1: Get Groq API Key
+## Setup Steps
 
-1. Go to https://console.groq.com/keys
-2. Sign up or log in
-3. Create a new API key
-4. Copy the key (you'll need it in Step 3)
+### 1. Get Your Groq API Key
 
-### Step 2: Set Up Database
+Head to https://console.groq.com/keys and sign up (it's free). Create an API key and copy it - you'll need it in a minute.
 
-**For PostgreSQL:**
-```bash
-createdb crm_hcp_db
-```
+### 2. Backend Setup
 
-**For MySQL:**
-```bash
-mysql -u root -p
-CREATE DATABASE crm_hcp_db;
-exit;
-```
-
-### Step 3: Backend Setup
+Open your terminal and run these commands:
 
 ```bash
-# Navigate to backend
 cd backend
 
-# Create virtual environment
-python3 -m venv venv
+# Set up Python virtual environment
+python -m venv venv
 
-# Activate virtual environment
-# On Mac/Linux:
-source venv/bin/activate
-# On Windows:
-# venv\Scripts\activate
+# Activate it (choose based on your OS)
+source venv/bin/activate          # Mac/Linux
+venv\Scripts\activate             # Windows
 
-# Install dependencies
+# Install the packages
 pip install -r requirements.txt
 
-# Create .env file
+# Set up your API key
 cp .env.example .env
-
-# Edit .env and add your keys
-# Use nano, vim, or any text editor
-nano .env
 ```
 
-**Edit .env file:**
+Now open the `.env` file and add your Groq API key:
+
 ```env
-GROQ_API_KEY=your_actual_groq_api_key_here
-DATABASE_URL=postgresql://user:password@localhost:5432/crm_hcp_db
+GROQ_API_KEY=gsk_your_actual_key_here
+DATABASE_URL=sqlite:///./crm_hcp.db
 ```
 
-**Start the backend:**
+Start the backend:
+
 ```bash
-uvicorn main:app --reload
+python -m uvicorn main:app --reload
 ```
 
-✅ Backend should be running at http://localhost:8000
+You should see it running at http://localhost:8000
 
-### Step 4: Frontend Setup
+### 3. Frontend Setup
 
-Open a new terminal:
+Open a new terminal window:
 
 ```bash
-# Navigate to frontend
 cd frontend
 
-# Install dependencies
+# Install packages
 npm install
 
-# Start development server
+# Start it up
 npm start
 ```
 
-✅ Frontend should open automatically at http://localhost:3000
+The app should open automatically in your browser at http://localhost:3000
 
-## 🎯 Testing the Application
+## Try It Out
 
-### Test 1: Form Mode
-1. Make sure you're on http://localhost:3000
-2. Click "Form Mode" toggle (should be selected by default)
-3. Fill in:
+### Form Mode Test
+
+1. You'll see a toggle at the top - make sure "Form Mode" is selected
+2. Fill in some test data:
    - HCP ID: 1
    - HCP Name: Dr. John Smith
-   - Interaction Date: Today's date
+   - Pick today's date
    - Interaction Type: Visit
-   - Products Discussed: Product X, Product Y
-   - Notes: "Discussed new cardiac medication. Dr. Smith showed interest."
-4. Click "Log Interaction"
-5. You should see success message and the interaction appear below
+   - Products: Product A, Product B
+   - Notes: "Discussed new medication, doctor was interested"
+3. Click "Log Interaction"
 
-### Test 2: Chat Mode
-1. Click "Chat Mode" toggle
-2. Type: "Log my visit with Dr. Sarah Johnson today about diabetes treatment"
-3. Press Send
-4. The AI should respond and create the interaction
-5. Try: "Search for interactions with Dr. Smith"
-6. Try: "Get profile for Dr. Johnson"
+You should see it appear in the list below.
 
-### Test 3: Verify Backend Tools
+### Chat Mode Test
 
-Open http://localhost:8000/docs to see FastAPI documentation and test endpoints directly.
+1. Click the "Chat Mode" toggle
+2. Try typing: "Log my visit with Dr. Sarah Johnson today where we talked about diabetes treatment"
+3. The AI should process it and create the interaction
+4. Try some other commands:
+   - "Show me all my interactions"
+   - "Get Dr. Smith's profile"
+   - "Update interaction 1 to add follow-up needed"
 
-## 🎥 Creating Your Video
+If the chat responds, everything's working!
 
-### Recording Checklist
+## Making Your Video
 
-- [ ] Show frontend at http://localhost:3000
-- [ ] Demonstrate Form Mode (create interaction)
-- [ ] Demonstrate Chat Mode (natural language)
-- [ ] Show all 5 tools working:
-  - [ ] log_interaction_tool (via chat: "Log visit with Dr. X")
-  - [ ] search_interactions_tool (via chat: "Show all interactions")
-  - [ ] get_hcp_profile_tool (via chat: "Get profile for Dr. X")
-  - [ ] edit_interaction_tool (via chat: "Update interaction 1")
-  - [ ] generate_summary_tool (via chat: "Generate summary for interaction 1")
-- [ ] Explain code architecture
-- [ ] Share personal understanding
+You need a 10-15 minute video showing everything works. Here's a simple structure:
 
-### Video Structure (10-15 minutes)
+**First 3-4 minutes: Show the app working**
+- Toggle between form and chat modes
+- Log an interaction using the form
+- Log an interaction using chat
+- Show the interactions list
 
-**Minute 1-3: Frontend Demo**
-- Show both modes
-- Create interaction in form
-- Create interaction in chat
+**Next 5-6 minutes: Demonstrate the 5 tools**
 
-**Minute 4-8: Tools Demo**
-- Demonstrate each of the 5 tools
-- Show the responses
-- Explain what each tool does
+Use the chat to show each tool:
+1. Log interaction: "Log visit with Dr. Garcia"
+2. Search: "Show all visits this week"
+3. Get profile: "Get Dr. Garcia's profile"
+4. Edit: "Update interaction 1 to say follow-up needed"
+5. Summary: "Summarize interaction 1"
 
-**Minute 9-12: Code Walkthrough**
-- Show backend/agent/graph.py
-- Show backend/agent/tools.py
-- Explain LangGraph flow
-- Show Redux setup
+**Next 3-4 minutes: Walk through the code**
+- Open VSCode or your editor
+- Show `backend/agent/graph.py` - explain how LangGraph works
+- Show `backend/agent/tools.py` - show the 5 tools
+- Briefly show how the frontend connects to backend
 
-**Minute 13-15: Personal Understanding**
-- What you learned
-- Challenges faced
-- Key insights
+**Last 2-3 minutes: Talk about what you learned**
+- What was interesting about LangGraph
+- Any challenges you ran into
+- What you'd do differently next time
 
-## 🐛 Troubleshooting
+Keep it conversational - you're explaining your work, not reading a script.
 
-### Backend won't start
-- Check if port 8000 is already in use
-- Verify Python version: `python --version`
-- Check .env file exists and has correct values
-- Verify database is running
+## Common Issues
 
-### Frontend won't start
-- Check if port 3000 is already in use
-- Verify Node.js version: `node --version`
-- Try: `rm -rf node_modules && npm install`
+**Backend won't start:**
+- Make sure you activated the virtual environment
+- Check your .env file has the GROQ_API_KEY
+- Try `pip install -r requirements.txt` again
 
-### Database connection error
-- Verify database is running
-- Check DATABASE_URL in .env
-- Ensure database exists: `psql -l` or `mysql -u root -p`
+**Frontend won't start:**
+- Delete the `node_modules` folder and run `npm install` again
+- Make sure the backend is running first
+- Check if something else is using port 3000
 
-### Chat not responding
-- Check GROQ_API_KEY in .env
-- Verify backend is running at http://localhost:8000
-- Check browser console for errors
+**Chat not working:**
+- Verify your GROQ_API_KEY is correct in .env
+- Restart the backend after changing .env
+- Check the backend terminal for error messages
+- Make sure you replaced graph.py with the updated version (using llama-3.3-70b-versatile)
 
-## 📤 GitHub Submission
+**Model error:**
+If you see an error about gemma2-9b-it being decommissioned, you need to update `backend/agent/graph.py` to use `llama-3.3-70b-versatile` instead. The updated file should already have this change.
 
-```bash
-# Initialize git
-git init
+## Uploading to GitHub
 
-# Add all files
-git add .
+Since you're doing manual upload:
 
-# Commit
-git commit -m "AI-First CRM HCP Module with LangGraph"
+1. Clean up your project first:
+   - Delete the `backend/venv` folder
+   - Delete the `frontend/node_modules` folder
+   - Delete any `__pycache__` folders
+   - Delete `backend/.env` (keep .env.example though)
+   - Delete `backend/crm_hcp.db`
 
-# Create GitHub repository (via GitHub website)
-# Then connect and push:
-git remote add origin https://github.com/yourusername/ai-crm-hcp.git
-git branch -M main
-git push -u origin main
+2. Go to https://github.com/new and create a new repository
+   - Name it something like `ai-crm-hcp`
+   - Make it public
+   - Don't check any initialization boxes
+
+3. On the new repo page, click "uploading an existing file"
+
+4. Drag all your project files into the upload area
+
+5. Add a commit message like:
+   ```
+   Initial commit - AI-powered HCP CRM with LangGraph
+   
+   Built with FastAPI, React, and LangGraph. Uses Groq's 
+   llama-3.3-70b-versatile model for natural language 
+   interaction logging.
+   ```
+
+6. Click "Commit changes"
+
+Your repository URL will be something like:
+```
+https://github.com/your-username/ai-crm-hcp
 ```
 
-## 🎬 Recording Your Video
+## Final Checks
 
-**Recommended Tools:**
-- **Mac:** QuickTime Player or OBS Studio
-- **Windows:** OBS Studio or Xbox Game Bar
-- **Linux:** OBS Studio or SimpleScreenRecorder
+Before you submit:
 
-**Settings:**
-- Resolution: 1080p
-- Format: MP4 or MOV
-- Audio: Clear (test before full recording)
-- Camera: Visible throughout
+- Both backend and frontend run without errors
+- Form mode works - can create interactions
+- Chat mode works - AI responds and creates interactions
+- All 5 tools can be demonstrated via chat
+- Video is recorded (10-15 minutes, MP4 or MOV)
+- Code is on GitHub
+- README.md looks good on GitHub
+- No .env file in the repository (only .env.example)
 
-## ✅ Final Checklist
+## Recording Tips
 
-Before submitting:
+- Test your microphone first
+- Close unnecessary browser tabs
+- Do a practice run before the real recording
+- If you mess up, just keep going - it shows you're human
+- Speak naturally, like you're explaining to a colleague
+- Show your face at least partially (requirement)
 
-- [ ] README.md is comprehensive
-- [ ] All 5 tools are implemented
-- [ ] Both form and chat modes work
-- [ ] Video is 10-15 minutes
-- [ ] Code is pushed to GitHub
-- [ ] .env.example is included (not .env)
-- [ ] Requirements.txt is complete
-- [ ] Database schema is documented
+## Submission
 
-## 🎓 Good Luck!
+You'll need:
+1. Your GitHub repository URL
+2. Your video file
 
-You've got this! The project is well-structured and follows all requirements.
-
-**Remember:**
-- LangGraph is the key component
-- All 5 tools must be demonstrated
-- Video should show understanding, not just functionality
-- Clean, well-documented code matters
+Submit both at: https://forms.gle/MjmRRBcobokiszCfA
 
 ---
 
-**Need Help?**
-- LangGraph Docs: https://langchain-ai.github.io/langgraph/
-- FastAPI Docs: https://fastapi.tiangolo.com/
-- React Redux: https://react-redux.js.org/
+That's it! The hardest part is already done - you've built everything. Now just show it off and explain what you learned.
+
+Good luck!
